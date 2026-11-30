@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NetCLI – Hands-on networking practice</title>
-  <meta name="description" content="Build networks, practice Cisco IOS commands, and troubleshoot hands-on labs. Play The Bloom Protocol and learn with the NetCLI community.">
+  <meta name="description" content="Fix a new network fault every day with Cisco IOS commands, build your own labs, and play The Bloom Protocol, a point-and-click IT mystery.">
   <link rel="canonical" href="https://schjoldr.io/netcli/">
   <link rel="icon" href="assets/netcli.png">
-  <link rel="stylesheet" href="style.css?v=mobile-demo">
+  <link rel="stylesheet" href="style.css?v=daily-job">
   <meta name="theme-color" content="#0d1117">
   <script src="terminal.js?v=mobile-demo" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="NetCLI – Hands-on networking practice">
-  <meta property="og:description" content="Build networks in practical labs, play The Bloom Protocol, and learn with other people practicing networking.">
+  <meta property="og:description" content="Fix a new network fault every day with Cisco IOS commands, build your own labs, and play The Bloom Protocol, a point-and-click IT mystery.">
   <meta property="og:url" content="https://schjoldr.io/netcli/">
-  <meta property="og:image" content="https://schjoldr.io/netcli/assets/social-preview.png">
+  <meta property="og:image" content="https://schjoldr.io/link/img/social-preview.png">
   <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
@@ -25,6 +25,7 @@
       NetCLI
     </a>
     <nav aria-label="Main menu">
+      <a href="#daily">Daily job</a>
       <a href="#lab">The lab</a>
       <a href="#bloom">Bloom</a>
       <a href="#community">Community</a>
@@ -38,7 +39,7 @@
         <p class="eyebrow"><span aria-hidden="true">&gt;_</span> Hands-on networking practice</p>
         <h1 id="hero-title">Build the network. <em>Find the fault.</em></h1>
         <p class="lede">Connect routers, switches, and PCs. Run Cisco IOS commands and see what changes in your network. NetCLI gives you a lab to practice in, right on your phone.</p>
-        <a class="store-proof" href="https://play.google.com/store/apps/details?id=io.schjoldr.netcli"><strong>5,000+</strong> downloads on Google Play <span aria-hidden="true">↗</span></a>
+        <p class="store-proof"><strong>15,000+ downloads.</strong> Free to start, no ads, no account needed.</p>
       </div>
       <section class="exercise" aria-labelledby="demo-title">
         <div class="frame-bar">
@@ -74,25 +75,39 @@ Gi0/1       192.168.2.1  <span>administratively down</span>  down</code></pre>
       <div class="actions hero-actions" id="download" aria-label="Download NetCLI">
         <a class="button primary" href="https://apps.apple.com/app/id6770298746">App Store <span aria-hidden="true">↗</span></a>
         <a class="button outline" href="https://play.google.com/store/apps/details?id=io.schjoldr.netcli">Google Play <span aria-hidden="true">↗</span></a>
-        <a class="text-link" href="#lab">See the lab on mobile <span aria-hidden="true">↓</span></a>
+        <a class="text-link" href="#daily">See the daily job <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="practice shell" id="daily" aria-labelledby="daily-title">
+      <div>
+        <p class="eyebrow">01 / Every day</p>
+        <h2 id="daily-title">The phone rings. You&nbsp;fix&nbsp;it.</h2>
+        <p>Practise the job before you get it. A new network fault every day, fixed with Cisco IOS commands on your phone.</p>
+        <p>Prove the fix with a ping and get your work order stamped. One job a day is free.</p>
+      </div>
+      <div class="mobile-shots">
+        <figure class="lab-frame">
+          <img src="../link/img/phone-call.webp" width="720" height="1561" alt="In NetCLI, Reception calls: the tablet keeps looking for the office Wi-Fi, and the only network on offer has another name." loading="lazy">
+        </figure>
+        <figure class="lab-frame">
+          <img src="../link/img/work-order.webp" width="720" height="1561" alt="The same job fixed: the work order says the access point offered the wrong network, shows the ping that proved the fix, and is stamped ACE." loading="lazy">
+        </figure>
       </div>
     </section>
 
     <section class="practice shell" id="lab" aria-labelledby="lab-title">
       <div>
-        <p class="eyebrow">01 / In the lab</p>
-        <h2 id="lab-title">A PC can’t reach the router.</h2>
-        <p>You ping the router and get no reply. Check whether the router’s interfaces are up before changing IP addresses or routes.</p>
-        <p>Inspect the network, make one change, and test again. The phone screenshots show the topology and terminal you use to do it in NetCLI.</p>
+        <p class="eyebrow">02 / In the lab</p>
+        <h2 id="lab-title">Build&nbsp;it. Break&nbsp;it. Fix&nbsp;it.</h2>
+        <p>Connect routers, switches and PCs in My Lab, and set up each one from its own terminal.</p>
       </div>
-      <div class="mobile-shots" aria-label="NetCLI on a phone">
+      <div class="mobile-shots">
         <figure class="lab-frame">
-          <img src="assets/mobile-topology.png" width="860" height="1864" alt="NetCLI on a phone showing a router, a switch, and three PCs in My Lab">
-          <figcaption><span class="signal"></span> Network topology</figcaption>
+          <img src="assets/lab-board.webp" width="720" height="1558" alt="My Lab on a phone with a router, a switch and three PCs, all connected." loading="lazy">
         </figure>
         <figure class="lab-frame">
-          <img src="assets/mobile-terminal.png" width="860" height="1864" alt="NetCLI on a phone showing interface status and successful ping results in the router terminal">
-          <figcaption><span class="signal"></span> Cisco IOS terminal</figcaption>
+          <img src="assets/lab-terminal.webp" width="720" height="1558" alt="The router’s terminal in My Lab: an address and no shutdown bring Gi0/0 up, and show ip interface brief confirms it." loading="lazy">
         </figure>
       </div>
     </section>
@@ -100,10 +115,10 @@ Gi0/1       192.168.2.1  <span>administratively down</span>  down</code></pre>
     <section class="bloom" id="bloom" aria-labelledby="bloom-title">
       <div class="shell bloom-grid">
         <div class="bloom-copy">
-          <p class="eyebrow">02 / A story in the terminal</p>
+          <p class="eyebrow">03 / Point-and-click story</p>
           <h2 id="bloom-title">The Bloom Protocol</h2>
-          <p class="bloom-lede">A basement in 2003. A terminal waiting for you.</p>
-          <p>The Bloom Protocol is a story you play through Cisco IOS. Explore the network, try a command, and read the output to decide what to do next.</p>
+          <p class="bloom-lede">It’s 2003, and Per-Tommy has put the coffee maker on the network.</p>
+          <p>A point-and-click IT mystery. Click through the office, then fix the faults in a Cisco IOS terminal. The prologue and episode 1 are free, and Enable adds more of the story.</p>
           <p>Stuck? Ask for a hint in the Bloom channel on Discord.</p>
           <div class="actions">
             <a class="button outline" href="https://discord.com/channels/1563927892025413784/1568258866641371229">Open the Bloom channel <span aria-hidden="true">↗</span></a>
@@ -112,27 +127,31 @@ Gi0/1       192.168.2.1  <span>administratively down</span>  down</code></pre>
           <p class="bloom-note">New to the server? <a href="https://discord.gg/c8bkfMB3N">Join NetCLI on Discord</a>.</p>
         </div>
         <div class="bloom-shots">
-          <figure class="bloom-title-shot">
-            <img src="assets/bloom-title-screen.png" width="520" height="633" alt="The Bloom Protocol title screen showing the basement, the Start button, and the season menu" loading="lazy">
-            <figcaption>01 / Title screen</figcaption>
-          </figure>
-          <figure>
-            <img src="assets/bloom-basement.jpg" width="358" height="446" alt="The basement in 2003 with a glowing terminal on the workbench" loading="lazy">
-            <figcaption>02 / The basement</figcaption>
-          </figure>
-          <figure>
-            <img src="assets/bloom-terminal.png" width="402" height="719" alt="The prologue terminal with a yellow hint note" loading="lazy">
-            <figcaption>03 / The terminal</figcaption>
-          </figure>
+          <img src="assets/bloom-title.webp" width="720" height="1561" alt="The Bloom Protocol title screen: a desk lamp, an old computer and a coffee maker in a dark basement." loading="lazy">
+          <img src="assets/bloom-coffee.webp" width="720" height="1561" alt="The coffee maker up close. Per-Tommy says: Three weekends, two wires, and an unreasonable respect for coffee." loading="lazy">
+          <img src="assets/bloom-switch.webp" width="720" height="1561" alt="The switch terminal in the prologue, where show ip interface brief shows port Fa0/1 is administratively down." loading="lazy">
         </div>
+      </div>
+    </section>
+
+    <section class="extras shell" aria-label="Exam practice and Enable">
+      <div>
+        <p class="eyebrow">04 / Exam</p>
+        <h2>Exam coming up?</h2>
+        <p>15 questions show the topics you slipped on. Then you get a free ticket on one of them, to fix in the terminal.</p>
+      </div>
+      <div class="extras-enable">
+        <p class="eyebrow">05 / Enable</p>
+        <h2>NetCLI Enable, when you want more</h2>
+        <p>Full practice exams, up to eight tickets a day, a new customer’s network to build every day, and more of the Bloom story. One payment, no automatic renewal.</p>
       </div>
     </section>
 
     <section class="community shell" id="community" aria-labelledby="community-title">
       <div>
-        <p class="eyebrow">03 / Help and community</p>
+        <p class="eyebrow">06 / Help and community</p>
         <h2 id="community-title">Learn together.</h2>
-        <p>Share a lab, find someone to practice with, or explain a command that finally clicked.</p>
+        <p>Share a lab, find someone to practise with, or explain a command that finally clicked.</p>
       </div>
       <ul class="resources">
         <li><a href="https://discord.gg/c8bkfMB3N"><span><strong>Join Discord</strong><small>Say hello, share a lab, and swap tips.</small></span><span aria-hidden="true">↗</span></a></li>
@@ -145,7 +164,9 @@ Gi0/1       192.168.2.1  <span>administratively down</span>  down</code></pre>
 
   <footer class="site-footer shell">
     <a class="brand" href="/"><img src="assets/netcli.png" width="26" height="26" alt=""> NetCLI by Schjoldr</a>
+    <a href="privacy.html">Privacy</a>
     <a href="https://github.com/Schjoldr/netcli">NetCLI on GitHub <span aria-hidden="true">↗</span></a>
+    <p>Independent practice. Not affiliated with, sponsored or endorsed by Cisco. Cisco, Cisco IOS and CCNA are trademarks of Cisco Systems, Inc. Not a pass guarantee.</p>
   </footer>
 </body>
 </html>
