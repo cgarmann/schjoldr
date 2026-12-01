@@ -114,9 +114,14 @@ h2 { font-size: clamp(1.85rem, 3.1vw, 3rem); margin: 14px 0 20px; }
 .bloom-shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .bloom-shots img { width: 100%; border: 1px solid var(--line); border-radius: 12px; }
 
-.extras { display: grid; grid-template-columns: 1fr 1fr; gap: 30px clamp(25px, 7vw, 110px); padding-top: clamp(52px, 7vw, 90px); }
+.extras { display: grid; grid-template-columns: 1fr 1fr; gap: 56px clamp(25px, 7vw, 110px); padding-top: clamp(52px, 7vw, 90px); }
 .extras h2 { font-size: clamp(1.5rem, 2.2vw, 2rem); margin-bottom: 12px; }
 .extras p:not(.eyebrow) { max-width: 38rem; color: var(--muted); }
+.extras > div { display: flex; flex-direction: column; }
+.extras img { width: 100%; max-width: 480px; margin-top: auto; border: 1px solid var(--line); border-radius: 12px; }
+.extras p:has(+ img) { margin-bottom: 20px; }
+.extras-enable { grid-column: 1 / -1; }
+.extras-enable p:not(.eyebrow) { max-width: 60rem; }
 .extras-enable .eyebrow { color: #ffbc78; }
 
 .community { padding-block: clamp(60px, 8vw, 100px); }

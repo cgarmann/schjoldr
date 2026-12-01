@@ -109,6 +109,7 @@
     .item { padding-block: 26px; border-bottom: 1px solid var(--line); }
     .item h2 { font-size: 1.5rem; line-height: 1.15; }
     .item p { max-width: 34em; margin-top: 8px; color: var(--soft); }
+    .item img { width: 100%; max-width: 520px; margin-top: 20px; border: 1px solid var(--line); border-radius: 16px; }
     .item.enable h2 { color: var(--amber); }
 
     .last { padding-block: 48px; }
@@ -140,6 +141,11 @@
       .phone + .phone { translate: 0 34px; }
 
       .inside { display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; }
+      .item:not(.enable) { display: flex; flex-direction: column; }
+      .item img { margin-top: auto; }
+      .item p { margin-bottom: 20px; }
+      .item.enable { grid-column: 1 / -1; }
+      .item.enable p { max-width: 48em; margin-bottom: 0; }
     }
   </style>
 </head>
@@ -173,14 +179,22 @@
       <div class="item">
         <h2>CCNA exam coming up?</h2>
         <p>15 questions show the topics you slipped on. Then you get a ticket on one of them, to fix in the terminal.</p>
+        <img src="img/exam.webp" width="960" height="960" alt="NetCLI’s result after 15 questions: 12 correct, three topics to work on, and a ticket on subnetting to take next." loading="lazy" />
+      </div>
+      <div class="item">
+        <h2>Get faster at subnetting.</h2>
+        <p>Get an IP address and a prefix. Work out the network, broadcast address, host range and subnet mask, then check your answers.</p>
+        <img src="img/subnetting.webp" width="960" height="960" alt="A solved task in the subnetting trainer: 55.196.54.35 /27 with the network, broadcast, first host and last host all marked correct." loading="lazy" />
       </div>
       <div class="item">
         <h2>Build it. Break it. Fix it.</h2>
-        <p>Connect routers, switches and PCs in My Lab, and set up each one from its own terminal.</p>
+        <p>Build your own topology with routers, switches and PCs in My Lab, and set up each one from its own terminal.</p>
+        <img src="img/topology.webp" width="960" height="960" alt="A topology in My Lab: router R1 connects two switches, with a PC on each. All the links are up." loading="lazy" />
       </div>
       <div class="item">
         <h2>The Bloom Protocol</h2>
         <p>A point-and-click IT mystery. It’s 2003, and Per-Tommy has put the coffee maker on the network.</p>
+        <img src="img/bloom.webp" width="720" height="720" alt="The Bloom Protocol: an old computer, a red phone and a coffee maker wired to a switch in a dark basement." loading="lazy" />
       </div>
       <div class="item enable">
         <h2>NetCLI Enable</h2>
