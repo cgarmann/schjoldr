@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>NetCLI – The phone rings. You fix it.</title>
-  <meta name="description" content="CCNA practice on your phone. A new network fault every day to find and fix with Cisco IOS commands. On iPhone and Android." />
+  <title>NetCLI – CCNA practice that feels like the job</title>
+  <meta name="description" content="CCNA 200-301 practice on your phone: fix a real network fault every day with Cisco IOS commands, build your own labs and find your weak exam topics. On iPhone and Android." />
   <meta name="theme-color" content="#0e3a2a" />
   <link rel="canonical" href="https://schjoldr.io/link/" />
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://schjoldr.io/link/" />
-  <meta property="og:title" content="NetCLI – The phone rings. You fix it." />
-  <meta property="og:description" content="A new network fault every day to find and fix with Cisco IOS commands. On iPhone and Android." />
+  <meta property="og:title" content="NetCLI – CCNA practice that feels like the job" />
+  <meta property="og:description" content="Fix a real network fault every day with Cisco IOS commands, build your own labs and find your weak CCNA topics. On iPhone and Android." />
   <meta property="og:image" content="https://schjoldr.io/link/img/social-preview.png" />
   <meta property="og:image:width" content="1024" />
   <meta property="og:image:height" content="500" />
@@ -25,6 +25,9 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
 
   <style>
+    @font-face { font-family: "Plex Mono"; src: url("../netcli/assets/ibm-plex-mono-normal-400-latin.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Plex Mono"; src: url("../netcli/assets/ibm-plex-mono-normal-500-latin.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+
     :root {
       color-scheme: dark;
       --bg: #06150f;
@@ -32,7 +35,9 @@
       --soft: #bccfc6;
       --green: #5fe3a8;
       --amber: #f3b64c;
+      --red: #ff8a7a;
       --line: rgba(255, 255, 255, 0.14);
+      --mono: "Plex Mono", ui-monospace, Consolas, monospace;
     }
 
     * { box-sizing: border-box; margin: 0; }
@@ -51,14 +56,18 @@
 
     .shell { width: min(1080px, 100% - 40px); margin-inline: auto; }
 
-    .hero { padding-block: 20px 48px; }
+    .hero { padding-block: 20px 40px; }
 
     /* The wordmark file has empty space around the letters, so pull it back to the text edge. */
-    .wordmark { width: 138px; margin: -6px 0 2px -9px; }
+    .wordmark { width: 128px; margin: -6px 0 10px -9px; }
 
-    h1, h2, h3 { letter-spacing: -0.035em; line-height: 1.04; text-wrap: balance; }
-    h1 { font-size: clamp(2rem, 11.2vw, 5rem); font-weight: 700; }
-    h1 span { display: block; color: var(--green); }
+    .kicker { font: 500 0.8rem/1.3 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--green); }
+
+    h1, h2, h3 { letter-spacing: -0.035em; line-height: 1.06; text-wrap: balance; }
+    h1 { margin-top: 8px; font-size: clamp(2.1rem, 10.4vw, 4.4rem); font-weight: 700; }
+    h1 span { color: var(--green); }
+    h2 { font-size: clamp(1.7rem, 7vw, 2.5rem); }
+    h3 { font-size: 1.3rem; line-height: 1.15; }
 
     .lead { max-width: 30em; margin-top: 14px; color: var(--soft); }
 
@@ -66,8 +75,8 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
-      max-width: 430px;
-      margin-top: 20px;
+      max-width: 400px;
+      margin-top: 22px;
     }
 
     .store {
@@ -81,38 +90,64 @@
       background: var(--green);
       color: #062117;
       font-weight: 700;
+      font-size: 1.1rem;
+      line-height: 1.15;
       text-decoration: none;
       white-space: nowrap;
     }
 
-    .store:hover { background: #8df0c3; }
     .store svg { width: 21px; height: 21px; flex: none; }
+    .store:hover { background: #8df0c3; }
 
-    .phones {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      max-width: 520px;
-      margin-top: 26px;
-    }
+    .proof { margin-top: 14px; color: var(--soft); font-size: 0.95rem; }
+    .proof b { color: var(--text); }
+    .jump { margin-top: 6px; font-size: 0.95rem; }
+    .jump a { color: var(--amber); }
+    html { scroll-behavior: smooth; }
+    .enable { scroll-margin-top: 16px; }
 
-    .phone {
-      width: 100%;
-      border: 4px solid #05090a;
-      border-radius: 22px;
-      outline: 1px solid rgba(160, 225, 197, 0.45);
-      box-shadow: 0 22px 44px -18px rgba(0, 0, 0, 0.8);
-    }
+    /* The terminal, as text so nothing is cut off. */
+    .term { margin-top: 28px; padding: 18px; border: 3px solid #d9ceb0; border-radius: 16px; background: #15110b; color: #f3c35f; font: 400 clamp(0.78rem, 3.5vw, 0.98rem)/1.55 var(--mono); overflow-wrap: anywhere; box-shadow: 0 22px 44px -18px rgba(0, 0, 0, 0.8); }
+    .term p + p { margin-top: 3px; }
+    .term .out { color: #d8b56a; }
+    .term .note { margin-bottom: 14px; padding: 10px 12px; border-radius: 4px; background: #f4e17a; color: #2b2410; font: 700 1rem/1.35 "DM Sans", sans-serif; }
+    .term .note span { display: block; font: 500 0.7rem/1.3 var(--mono); letter-spacing: 0.08em; color: #6b5a2a; }
 
-    .inside { border-top: 1px solid var(--line); }
+    section.block { padding-block: 40px; border-top: 1px solid var(--line); }
+    .copy p { max-width: 34em; margin-top: 10px; color: var(--soft); }
 
-    .item { padding-block: 26px; border-bottom: 1px solid var(--line); }
-    .item h2 { font-size: 1.5rem; line-height: 1.15; }
-    .item p { max-width: 34em; margin-top: 8px; color: var(--soft); }
-    .item img { width: 100%; max-width: 520px; margin-top: 20px; border: 1px solid var(--line); border-radius: 16px; }
-    .item.enable h2 { color: var(--amber); }
+    .phone { width: 100%; max-width: 280px; aspect-ratio: 720 / 1258; object-fit: cover; object-position: top; margin-top: 24px; border: 4px solid #05090a; border-radius: 26px; outline: 1px solid rgba(160, 225, 197, 0.4); box-shadow: 0 22px 44px -18px rgba(0, 0, 0, 0.8); }
+    .shot { width: 100%; max-width: 480px; margin-top: 24px; border: 1px solid var(--line); border-radius: 18px; }
 
-    .last { padding-block: 48px; }
+    .enable { margin-block: 8px 40px; padding: 26px 22px; border: 1px solid rgba(243, 182, 76, 0.45); border-radius: 22px; background: linear-gradient(180deg, rgba(243, 182, 76, 0.1), rgba(243, 182, 76, 0.02)); }
+    .enable .kicker { color: var(--amber); }
+    .enable h2 { margin-top: 6px; }
+    .enable .intro { max-width: 34em; margin-top: 10px; color: var(--soft); }
+    .enable ul { display: grid; gap: 12px; margin-top: 20px; padding: 0; list-style: none; }
+    .enable li { padding-left: 24px; position: relative; color: var(--soft); }
+    .enable li::before { content: "›"; position: absolute; left: 4px; top: -1px; color: var(--amber); font: 700 1.2rem/1.3 var(--mono); }
+    .enable li b { color: var(--text); }
+    .enable .terms { margin-top: 20px; color: var(--text); font-weight: 500; }
+
+    /* A sample question, as the Enable review shows it. */
+    .question { margin-top: 24px; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: #0d1b22; }
+    .question .tag { font: 500 0.75rem/1.3 var(--mono); letter-spacing: 0.06em; color: var(--soft); }
+    .question .q { margin-top: 8px; font-weight: 700; line-height: 1.35; }
+    .opt { display: flex; gap: 12px; margin-top: 10px; padding: 10px 12px; border-radius: 12px; line-height: 1.4; font-size: 0.97rem; }
+    .opt b { flex: none; font-size: 1.05rem; line-height: 1.3; }
+    .opt.right { background: rgba(95, 227, 168, 0.12); }
+    .opt.right b { color: var(--green); }
+    .opt.wrong { background: rgba(255, 138, 122, 0.1); }
+    .opt.wrong b { color: var(--red); }
+    .opt small { display: block; margin-top: 6px; color: var(--soft); font-size: 0.9rem; }
+
+    .also { display: grid; gap: 14px; margin-top: 20px; }
+    .card { display: flex; gap: 16px; align-items: center; padding: 14px; border: 1px solid var(--line); border-radius: 16px; }
+    .card p { margin-top: 4px; color: var(--soft); font-size: 0.97rem; }
+    .card img { flex: none; width: 92px; border-radius: 10px; }
+    .card code { flex: none; width: 92px; font: 500 0.78rem/1.4 var(--mono); color: var(--green); }
+
+    .last { padding-block: 8px 48px; }
     .last h2 { font-size: clamp(2rem, 8vw, 3rem); }
 
     footer { padding-bottom: 36px; color: var(--soft); font-size: 0.85rem; }
@@ -129,23 +164,21 @@
         grid-template-columns: 1.1fr 1fr;
         align-items: center;
         gap: 56px;
-        min-height: min(100vh, 820px);
+        min-height: min(100vh, 720px);
         padding-block: 40px 56px;
       }
 
-      .wordmark { width: 190px; margin: 0 0 14px -12px; }
-      h1 { font-size: min(5.7vw, 4.2rem); }
+      .wordmark { width: 170px; margin: 0 0 18px -12px; }
+      h1 { font-size: min(5.4vw, 4rem); }
       .lead { font-size: 1.2rem; }
-      .phones { gap: 18px; margin-top: 0; }
-      .phone { border-width: 6px; border-radius: 32px; }
-      .phone + .phone { translate: 0 34px; }
+      .hero .term { margin-top: 0; }
 
-      .inside { display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; }
-      .item:not(.enable) { display: flex; flex-direction: column; }
-      .item img { margin-top: auto; }
-      .item p { margin-bottom: 20px; }
-      .item.enable { grid-column: 1 / -1; }
-      .item.enable p { max-width: 48em; margin-bottom: 0; }
+      section.block { padding-block: 56px; }
+      .side { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+      .side .phone, .side .shot { margin-top: 0; justify-self: center; }
+      .enable { padding: 40px 44px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 0 48px; align-items: start; }
+      .enable .question { margin-top: 0; grid-row: 1 / span 7; grid-column: 2; }
+      .also { grid-template-columns: 1fr 1fr; }
     }
   </style>
 </head>
@@ -154,66 +187,96 @@
     <section class="hero shell">
       <div>
         <img class="wordmark" src="img/netcli-wordmark.svg" width="642" height="184" alt="NetCLI" />
-        <h1>The phone rings. <span>You fix it.</span></h1>
-        <p class="lead">Practise the job before you get it. A new network fault every day, fixed with Cisco IOS commands on your phone.</p>
-
+        <p class="kicker">CCNA 200-301 practice</p>
+        <h1>CCNA practice that feels <span>like the job.</span></h1>
+        <p class="lead">Fix a real network fault every day with Cisco IOS commands, build your own labs, and find your weak CCNA topics. On your phone.</p>
         <div class="stores">
-          <a class="store" href="https://apps.apple.com/app/netcli-network-cli-trainer/id6770298746">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 12.86c-.03-2.54 2.08-3.77 2.18-3.83-1.19-1.74-3.03-1.98-3.67-2-1.55-.16-3.05.93-3.84.93-.8 0-2.02-.91-3.32-.88-1.68.03-3.25.99-4.11 2.51-1.77 3.07-.45 7.59 1.25 10.07.85 1.21 1.84 2.57 3.14 2.52 1.27-.05 1.74-.81 3.27-.81 1.52 0 1.96.81 3.31.78 1.36-.02 2.22-1.22 3.04-2.44.98-1.39 1.38-2.77 1.4-2.84-.03-.01-2.66-1.02-2.69-4.01Zm-2.06-7.5c.69-.86 1.16-2.03 1.03-3.21-1 .04-2.25.69-2.98 1.54-.64.74-1.21 1.96-1.06 3.1 1.13.09 2.28-.57 2.99-1.43Z" /></svg>
-            App Store
-          </a>
-          <a class="store" href="https://play.google.com/store/apps/details?id=io.schjoldr.netcli&amp;pcampaignid=web_share">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z" /></svg>
-            Google Play
-          </a>
+          <a class="store" href="https://apps.apple.com/app/apple-store/id6770298746?pt=128915612&amp;ct=link-top&amp;mt=8"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 12.86c-.03-2.54 2.08-3.77 2.18-3.83-1.19-1.74-3.03-1.98-3.67-2-1.55-.16-3.05.93-3.84.93-.8 0-2.02-.91-3.32-.88-1.68.03-3.25.99-4.11 2.51-1.77 3.07-.45 7.59 1.25 10.07.85 1.21 1.84 2.57 3.14 2.52 1.27-.05 1.74-.81 3.27-.81 1.52 0 1.96.81 3.31.78 1.36-.02 2.22-1.22 3.04-2.44.98-1.39 1.38-2.77 1.4-2.84-.03-.01-2.66-1.02-2.69-4.01Zm-2.06-7.5c.69-.86 1.16-2.03 1.03-3.21-1 .04-2.25.69-2.98 1.54-.64.74-1.21 1.96-1.06 3.1 1.13.09 2.28-.57 2.99-1.43Z" /></svg>App Store</a>
+          <a class="store" href="https://play.google.com/store/apps/details?id=io.schjoldr.netcli&amp;referrer=utm_source%3Dschjoldr%26utm_medium%3Dweb%26utm_campaign%3Dlink%26utm_content%3Dtop"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z" /></svg>Google Play</a>
         </div>
+        <p class="proof"><b>16,000+ downloads</b> · <b>4.4 ★</b> on Google Play</p>
+        <p class="jump"><a href="#enable">Exam soon? See the full CCNA exams ↓</a></p>
       </div>
+      <div class="term" aria-label="A fault fixed in NetCLI’s terminal">
+          <p class="note"><span>JOB · RECEPTION</span>PC2 is offline.</p>
+          <p>Switch&gt; enable</p>
+          <p>Switch# conf t</p>
+          <p>Switch(config)# interface fa0/2</p>
+          <p>Switch(config-if)# no shutdown</p>
+          <p class="out">%LINK-3-UPDOWN: Interface FastEthernet0/2, changed state to up</p>
+          <p class="out">%LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet0/2, changed state to up</p>
+        </div>
+    </section>
 
-      <div class="phones">
-        <img class="phone" src="img/phone-ringing.webp" width="720" height="1561" alt="NetCLI’s basement on day 1. The phone is ringing, and the button says Answer." />
-        <img class="phone" src="img/terminal.webp" width="720" height="1561" alt="The job PC2 is offline in NetCLI’s terminal: enable, conf t, interface fa0/2 and no shutdown bring the switch port up." />
+    <section class="block">
+      <div class="shell side">
+        <div class="copy">
+          <h2>The phone rings. You fix it.</h2>
+          <p>Every morning there is a new fault in the basement. Find it in the terminal, fix it, and prove it with a ping. Every job ends on a work order that says what was wrong and why.</p>
+        </div>
+        <img class="phone" src="img/work-order.webp" width="720" height="1561" alt="A finished work order: the access point offered a different network than the tablet was looking for, proved with a ping, stamped ACE." loading="lazy" />
       </div>
     </section>
 
-    <section class="inside shell" aria-label="What's in NetCLI">
-      <div class="item">
-        <h2>CCNA exam coming up?</h2>
-        <p>15 questions show the topics you slipped on. Then you get a ticket on one of them, to fix in the terminal.</p>
-        <img src="img/exam.webp" width="960" height="960" alt="NetCLI’s result after 15 questions: 12 correct, three topics to work on, and a ticket on subnetting to take next." loading="lazy" />
+    <div class="shell">
+      <section class="enable" id="enable" aria-labelledby="enable-h">
+        <p class="kicker">For the weeks before your exam</p>
+        <h2 id="enable-h">NetCLI Enable</h2>
+        <p class="intro">The full exam practice, and a basement that never runs out of work.</p>
+        <ul>
+          <li><b>Full Exams 1 and 2:</b> 100 questions or more each, including 15 lab simlets you solve in the terminal, in 120 minutes.</li>
+          <li><b>Exams A, B and C:</b> 32 questions each, in Study or timed Exam mode.</li>
+          <li><b>Every wrong option explained,</b> each question mapped to a CCNA exam topic.</li>
+          <li><b>Eight tickets every morning,</b> and a new customer’s network to build every day.</li>
+          <li><b>Labs up to 36 devices,</b> with VLANs and trunks, OSPF area 0, DHCP, DNS and NAT.</li>
+        </ul>
+        <div class="question" aria-label="A sample question from an Enable exam review">
+          <p class="tag">FROM AN ENABLE REVIEW · IPv6</p>
+          <p class="q">An IPv6 host learns FE80::1 as its default router. Why is this a valid next hop?</p>
+          <p class="opt right"><b aria-label="Correct">✓</b><span>A default router can be identified by its link-local address on the local link</span></p>
+          <p class="opt wrong"><b aria-label="Wrong">✗</b><span>FE80::1 is the all-routers multicast address<small>FE80::1 is a valid link-local unicast address. The multicast address for all routers on a link is FF02::2.</small></span></p>
+        </div>
+        <p class="terms">1 month or 6 months. One payment, not a subscription. Get NetCLI, then unlock Enable inside the app.</p>
+        <div class="stores">
+          <a class="store" href="https://apps.apple.com/app/apple-store/id6770298746?pt=128915612&amp;ct=link-enable&amp;mt=8"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 12.86c-.03-2.54 2.08-3.77 2.18-3.83-1.19-1.74-3.03-1.98-3.67-2-1.55-.16-3.05.93-3.84.93-.8 0-2.02-.91-3.32-.88-1.68.03-3.25.99-4.11 2.51-1.77 3.07-.45 7.59 1.25 10.07.85 1.21 1.84 2.57 3.14 2.52 1.27-.05 1.74-.81 3.27-.81 1.52 0 1.96.81 3.31.78 1.36-.02 2.22-1.22 3.04-2.44.98-1.39 1.38-2.77 1.4-2.84-.03-.01-2.66-1.02-2.69-4.01Zm-2.06-7.5c.69-.86 1.16-2.03 1.03-3.21-1 .04-2.25.69-2.98 1.54-.64.74-1.21 1.96-1.06 3.1 1.13.09 2.28-.57 2.99-1.43Z" /></svg>App Store</a>
+          <a class="store" href="https://play.google.com/store/apps/details?id=io.schjoldr.netcli&amp;referrer=utm_source%3Dschjoldr%26utm_medium%3Dweb%26utm_campaign%3Dlink%26utm_content%3Denable"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z" /></svg>Google Play</a>
+        </div>
+      </section>
+    </div>
+
+    <section class="block">
+      <div class="shell side">
+        <div class="copy">
+          <h2>Build your own network.</h2>
+          <p>Drag in routers, switches and PCs, cable them up, and configure each one from its own Cisco IOS terminal. Break it on purpose and see what happens.</p>
+          <p>Up to 6 devices to start. Up to 36 with Enable.</p>
+        </div>
+        <img class="shot" src="img/topology.webp" width="960" height="960" alt="A topology in My Lab: router R1 connects two switches, with a PC on each. All the links are up." loading="lazy" />
       </div>
-      <div class="item">
-        <h2>Get faster at subnetting.</h2>
-        <p>Get an IP address and a prefix. Work out the network, broadcast address, host range and subnet mask, then check your answers.</p>
-        <img src="img/subnetting.webp" width="960" height="960" alt="A solved task in the subnetting trainer: 55.196.54.35 /27 with the network, broadcast, first host and last host all marked correct." loading="lazy" />
-      </div>
-      <div class="item">
-        <h2>Build it. Break it. Fix it.</h2>
-        <p>Build your own topology with routers, switches and PCs in My Lab, and set up each one from its own terminal.</p>
-        <img src="img/topology.webp" width="960" height="960" alt="A topology in My Lab: router R1 connects two switches, with a PC on each. All the links are up." loading="lazy" />
-      </div>
-      <div class="item">
-        <h2>The Bloom Protocol</h2>
-        <p>A point-and-click IT mystery. It’s 2003, and Per-Tommy has put the coffee maker on the network.</p>
-        <img src="img/bloom.webp" width="720" height="720" alt="The Bloom Protocol: an old computer, a red phone and a coffee maker wired to a switch in a dark basement." loading="lazy" />
-      </div>
-      <div class="item enable">
-        <h2>NetCLI Enable</h2>
-        <p>Full practice exams, up to eight tickets a day, a new customer’s network to build every day, and more of the Bloom story. One payment, no automatic renewal.</p>
+    </section>
+
+    <section class="block">
+      <div class="shell">
+        <h3>Also in NetCLI</h3>
+        <div class="also">
+          <div class="card">
+            <code>55.196.54.35 /27<br />→ .32 to .63</code>
+            <div><h3>Subnetting trainer</h3><p>Work out the network, broadcast, host range and mask, then check your answers.</p></div>
+          </div>
+          <div class="card">
+            <img src="img/bloom.webp" width="720" height="720" alt="The Bloom Protocol: an old computer and a coffee maker wired to a switch in a dark basement." loading="lazy" />
+            <div><h3>The Bloom Protocol</h3><p>A point-and-click IT mystery. It’s 2003, and Per-Tommy has put the coffee maker on the network.</p></div>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="last shell">
       <h2>Your first ticket is waiting.</h2>
       <div class="stores">
-        <a class="store" href="https://apps.apple.com/app/netcli-network-cli-trainer/id6770298746">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 12.86c-.03-2.54 2.08-3.77 2.18-3.83-1.19-1.74-3.03-1.98-3.67-2-1.55-.16-3.05.93-3.84.93-.8 0-2.02-.91-3.32-.88-1.68.03-3.25.99-4.11 2.51-1.77 3.07-.45 7.59 1.25 10.07.85 1.21 1.84 2.57 3.14 2.52 1.27-.05 1.74-.81 3.27-.81 1.52 0 1.96.81 3.31.78 1.36-.02 2.22-1.22 3.04-2.44.98-1.39 1.38-2.77 1.4-2.84-.03-.01-2.66-1.02-2.69-4.01Zm-2.06-7.5c.69-.86 1.16-2.03 1.03-3.21-1 .04-2.25.69-2.98 1.54-.64.74-1.21 1.96-1.06 3.1 1.13.09 2.28-.57 2.99-1.43Z" /></svg>
-          App Store
-        </a>
-        <a class="store" href="https://play.google.com/store/apps/details?id=io.schjoldr.netcli&amp;pcampaignid=web_share">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z" /></svg>
-          Google Play
-        </a>
-      </div>
+          <a class="store" href="https://apps.apple.com/app/apple-store/id6770298746?pt=128915612&amp;ct=link-end&amp;mt=8"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 12.86c-.03-2.54 2.08-3.77 2.18-3.83-1.19-1.74-3.03-1.98-3.67-2-1.55-.16-3.05.93-3.84.93-.8 0-2.02-.91-3.32-.88-1.68.03-3.25.99-4.11 2.51-1.77 3.07-.45 7.59 1.25 10.07.85 1.21 1.84 2.57 3.14 2.52 1.27-.05 1.74-.81 3.27-.81 1.52 0 1.96.81 3.31.78 1.36-.02 2.22-1.22 3.04-2.44.98-1.39 1.38-2.77 1.4-2.84-.03-.01-2.66-1.02-2.69-4.01Zm-2.06-7.5c.69-.86 1.16-2.03 1.03-3.21-1 .04-2.25.69-2.98 1.54-.64.74-1.21 1.96-1.06 3.1 1.13.09 2.28-.57 2.99-1.43Z" /></svg>App Store</a>
+          <a class="store" href="https://play.google.com/store/apps/details?id=io.schjoldr.netcli&amp;referrer=utm_source%3Dschjoldr%26utm_medium%3Dweb%26utm_campaign%3Dlink%26utm_content%3Dend"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z" /></svg>Google Play</a>
+        </div>
     </section>
   </main>
 
