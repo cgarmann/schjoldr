@@ -154,3 +154,56 @@ h2 { font-size: clamp(1.85rem, 3.1vw, 3rem); margin: 14px 0 20px; }
   .bloom-shots { gap: 7px; }
   .extras { grid-template-columns: 1fr; }
 }
+
+/* 12-02: CCNA first, store buttons up top, Enable with the exams. */
+.store-actions { margin-block: 24px 0; }
+.button.store { justify-content: center; gap: 9px; min-width: 160px; min-height: 50px; padding-inline: 18px; border-radius: 10px; font-size: 1rem; }
+.button.store svg { width: 20px; height: 20px; flex: none; }
+.proof { margin-top: 14px; color: var(--muted); font-size: .95rem; }
+.proof b { color: var(--ink); }
+.jump { margin-top: 4px; font-size: .95rem; }
+.jump a { color: #ffbc78; font-weight: 650; }
+html { scroll-behavior: smooth; }
+#enable { scroll-margin-top: 16px; }
+
+.enable-wrap { padding-block: 8px 66px; }
+.enable { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px clamp(28px, 5vw, 64px); padding: clamp(24px, 4vw, 48px); border: 1px solid rgb(255 188 120 / .45); border-radius: 12px; background: linear-gradient(180deg, rgb(255 188 120 / .09), rgb(255 188 120 / .02)); }
+.enable .eyebrow { color: #ffbc78; }
+.enable h2 { margin-bottom: 10px; }
+.enable-intro { color: var(--muted); }
+.enable ul { display: grid; gap: 12px; margin: 22px 0 0; padding: 0; list-style: none; }
+.enable li { position: relative; padding-left: 24px; color: var(--muted); line-height: 1.55; }
+.enable li::before { content: "›"; position: absolute; left: 4px; top: -1px; color: #ffbc78; font: 700 1.2rem/1.3 var(--mono); }
+.enable li b { color: var(--ink); }
+.enable .terms { margin-top: 20px; color: var(--ink); font-weight: 600; }
+.question { padding: 18px; border: 1px solid var(--line); border-radius: 10px; background: #0d1b22; }
+.question .tag { font: 500 .75rem/1.3 var(--mono); letter-spacing: .06em; color: var(--muted); }
+.question .q { margin-top: 8px; font-weight: 700; line-height: 1.4; }
+.opt { display: flex; gap: 12px; margin-top: 10px; padding: 10px 12px; border-radius: 8px; line-height: 1.45; font-size: .95rem; }
+.opt b { flex: none; font-size: 1.05rem; line-height: 1.3; }
+.opt.right { background: rgb(106 240 166 / .12); }
+.opt.right b { color: var(--green); }
+.opt.wrong { background: rgb(255 138 122 / .1); }
+.opt.wrong b { color: #ff8a7a; }
+.opt small { display: block; margin-top: 6px; color: var(--muted); font-size: .88rem; }
+
+.extras { grid-template-columns: 1fr; padding-top: 56px; }
+.extras > div { display: grid; grid-template-columns: .85fr 1.15fr; gap: 0 clamp(25px, 7vw, 110px); align-items: start; }
+.extras > div > img { grid-column: 2; grid-row: 1 / span 4; max-width: 420px; margin-top: 0; justify-self: center; }
+.last { padding-block: 64px 24px; margin-top: 56px; border-top: 1px solid var(--line); }
+.last h2 { margin: 0; }
+
+@media (max-width: 900px) {
+  .enable { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .store-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .button.store { min-width: 0; padding-inline: 8px; font-size: .95rem; }
+  .enable-wrap { padding-bottom: 44px; }
+  .extras > div { grid-template-columns: 1fr; }
+  .extras > div > img { grid-column: auto; grid-row: auto; margin-top: 20px; }
+  /* The wide IOS table would be cut off on a phone; the phone recording shows the same fix. */
+  .terminal-demo, .exercise-note { display: none; }
+  .mobile-demo { margin-top: 16px; }
+}
