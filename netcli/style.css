@@ -199,6 +199,7 @@ html { scroll-behavior: smooth; }
 .quotes figcaption { margin-top: 10px; color: var(--muted); font-size: .9rem; }
 .quotes .stars { margin-right: 6px; color: #ffbc78; letter-spacing: .08em; }
 
+.to-enable a { color: #ffbc78; font-weight: 650; }
 .exam-frame { width: min(100%, 480px); justify-self: center; border-radius: 12px; }
 .exam-frame img { aspect-ratio: 960 / 842; object-fit: cover; object-position: top; }
 .enable-wrap { padding-top: 0; }
