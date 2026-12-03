@@ -152,9 +152,10 @@
 
     .quotes { display: grid; gap: 12px; padding-bottom: 40px; }
     .quotes figure { margin: 0; padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255, 255, 255, 0.035); }
-    .quotes blockquote { margin: 0; font-size: 1.05rem; line-height: 1.5; }
+    .quotes blockquote { margin: 0; font-size: 1.02rem; line-height: 1.5; }
     .quotes figcaption { margin-top: 10px; color: var(--soft); font-size: 0.9rem; }
     .quotes .stars { margin-right: 6px; color: var(--amber); letter-spacing: 0.08em; }
+
     footer { padding-bottom: 36px; color: var(--soft); font-size: 0.85rem; }
     footer nav { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-bottom: 10px; }
     footer nav a { padding-block: 10px; }
@@ -184,7 +185,7 @@
       .enable { padding: 40px 44px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 0 48px; align-items: start; }
       .enable .question { margin-top: 0; grid-row: 1 / span 7; grid-column: 2; }
       .also { grid-template-columns: 1fr 1fr; }
-      .quotes { grid-template-columns: 1fr 1fr; gap: 20px; padding-bottom: 56px; }
+      .quotes { grid-template-columns: repeat(3, 1fr); gap: 20px; padding-bottom: 56px; }
     }
   </style>
 </head>
@@ -218,6 +219,10 @@
       <figure>
         <blockquote>“It’s been helping me learn on the go as a Cisco CCNA candidate. … The storyline is really fun too and engaging.”</blockquote>
         <figcaption><span class="stars" aria-label="5 out of 5 stars">★★★★★</span> Ronald A. · Google Play</figcaption>
+      </figure>
+      <figure>
+        <blockquote>“I was looking for something to keep practicing after passing the CCNA exam … first impression is this is awesome. Thanks for building such a cool tool/game.”</blockquote>
+        <figcaption>Lazy_game · NetCLI Discord</figcaption>
       </figure>
       <figure>
         <blockquote>“This is a very good alternative to the mobile Packet Tracer that got decommissioned years ago.”</blockquote>
