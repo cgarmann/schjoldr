@@ -193,8 +193,15 @@ html { scroll-behavior: smooth; }
 .last { padding-block: 64px 24px; margin-top: 56px; border-top: 1px solid var(--line); }
 .last h2 { margin: 0; }
 
+.quotes { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding-bottom: 66px; }
+.quotes figure { padding: 20px 22px; border: 1px solid var(--line); border-radius: 10px; background: #111821; }
+.quotes blockquote { margin: 0; font-size: 1.05rem; line-height: 1.55; }
+.quotes figcaption { margin-top: 10px; color: var(--muted); font-size: .9rem; }
+.quotes .stars { margin-right: 6px; color: #ffbc78; letter-spacing: .08em; }
+
 @media (max-width: 900px) {
   .enable { grid-template-columns: 1fr; }
+  .quotes { grid-template-columns: 1fr; gap: 12px; padding-bottom: 44px; }
 }
 
 @media (max-width: 600px) {
